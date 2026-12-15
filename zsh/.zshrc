@@ -82,6 +82,8 @@ bindkey '^R' fzf-history-widget
 alias zshrc="nvim ~/.zshrc"
 alias note="nvim ~/Projects/note/"
 # alias wezterm='flatpak run org.wezfurlong.wezterm'  # tắt: đã cài wezterm-nightly native (/usr/bin/wezterm) sửa lỗi IME tiếng Việt
+# Chỉ khi đang ở kitty (x1): kitten ssh tự mang terminfo xterm-kitty sang máy đích
+[[ $TERM == xterm-kitty ]] && alias ssh="kitten ssh"
 
 # ==============================================================
 # Conda
@@ -139,9 +141,9 @@ fi
 # ==============================================================
 # Plugins — syntax-highlighting phải nằm CUỐI CÙNG
 # ==============================================================
-# linuxbrew trên Mint, /usr/share/zsh/plugins trên Arch
+# linuxbrew trên Mint, /usr/share/zsh/plugins trên Arch, ~/.local/share/zsh/plugins trên server (git clone)
 for p in zsh-autosuggestions zsh-syntax-highlighting; do
-  for d in /home/linuxbrew/.linuxbrew/share /usr/share/zsh/plugins; do
+  for d in /home/linuxbrew/.linuxbrew/share /usr/share/zsh/plugins $HOME/.local/share/zsh/plugins; do
     [ -f $d/$p/$p.zsh ] && { source $d/$p/$p.zsh; break; }
   done
 done

@@ -8,22 +8,31 @@ if [ "$CURRENT_WIDTH" -lt "$MIN_WIDTH" ]; then
   exit 0
 fi
 
-LATEST_FILE=$(ls -1t ~/Documents/git/scratch/todo_[0-9][0-9][0-1][0-9][0-3][0-9].md 2>/dev/null | head -n 1)
+CURRENT_MONTH=$(date +%y%m)
+LATEST_FILE=~/Documents/git/scratch/todo_${CURRENT_MONTH}.md
 
 if [ -z "$LATEST_FILE" ]; then
   echo "📂 No todo file found."
   exit 0
 fi
 
-tasks=()
+in_progress=()
 while IFS= read -r line; do
-  tasks+=("$line")
+  in_progress+=("$line")
+done < <(awk '/^- \[[-\/~]\] / {sub(/^- \[[-\/~]\] /, ""); print}' "$LATEST_FILE")
+
+if [ "${#in_progress[@]}" -gt 0 ]; then
+  echo "🔥 ${in_progress[0]}"
+  exit 0
+fi
+
+todos=()
+while IFS= read -r line; do
+  todos+=("$line")
 done < <(awk '/^- \[ \] / {sub(/^- \[ \] /, ""); print}' "$LATEST_FILE")
 
-if [ "${#tasks[@]}" -eq 0 ]; then
+if [ "${#todos[@]}" -eq 0 ]; then
   echo "🎧 All done!"
 else
-  task="${tasks[RANDOM % ${#tasks[@]}]}"
-  # Remove Markdown checkbox prefix
-  echo "⏰ $task" | sed 's/^- \[ \] //'
+  echo "⏰ ${todos[0]}"
 fi

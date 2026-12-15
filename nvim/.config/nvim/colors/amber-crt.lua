@@ -1,7 +1,9 @@
 -- amber-crt — chữ hổ phách trên nền xám tối trung tính.
--- Các màu nền/bề mặt (bg, bg_alt, sel) lấy theo nền gnome-terminal đang dùng
--- (use-theme-colors, GTK vẽ #222226) và khớp với .tmux.conf + lualine.lua,
--- nên nvim, terminal và tmux nhìn như một hệ thống duy nhất.
+-- Nền và chữ mặc định (Normal, NormalNC, Identifier, @variable…) để NONE nên
+-- nvim thừa hưởng đúng màu nền + màu chữ của terminal đang chạy (gnome-terminal
+-- theo GTK theme, alacritty #222226/#e8c89a…) — khớp terminal 100% mà không
+-- cần hard-code. Các màu accent bên dưới vẫn theo bảng `c`, khớp .tmux.conf
+-- + lualine.lua.
 --
 -- Đổi màu ở bảng `c` bên dưới là đổi toàn bộ nvim; nhớ đổi khớp ở hai file kia.
 
@@ -39,8 +41,9 @@ local function hl(group, opts)
 end
 
 -- ── giao diện chung ─────────────────────────────────────────────────────────
-hl("Normal", { fg = c.fg, bg = c.bg })
-hl("NormalNC", { fg = c.fg, bg = c.bg })
+-- fg/bg = NONE: chữ và nền mặc định lấy thẳng từ terminal
+hl("Normal", { fg = "NONE", bg = "NONE" })
+hl("NormalNC", { fg = "NONE", bg = "NONE" })
 hl("NormalFloat", { fg = c.fg, bg = c.bg_alt })
 hl("FloatBorder", { fg = c.sel, bg = c.bg_alt })
 hl("FloatTitle", { fg = c.amber, bg = c.bg_alt, bold = true })
@@ -52,8 +55,8 @@ hl("CursorColumn", { bg = c.bg_alt })
 hl("ColorColumn", { bg = c.bg_alt })
 hl("CursorLineNr", { fg = c.amber, bold = true })
 hl("LineNr", { fg = c.sel })
-hl("SignColumn", { bg = c.bg })
-hl("FoldColumn", { fg = c.sel, bg = c.bg })
+hl("SignColumn", { bg = "NONE" })
+hl("FoldColumn", { fg = c.sel, bg = "NONE" })
 hl("Folded", { fg = c.dim, bg = c.bg_alt, italic = true })
 hl("WinSeparator", { fg = c.bg_alt })
 hl("VertSplit", { fg = c.bg_alt })
@@ -67,10 +70,10 @@ hl("Title", { fg = c.amber, bold = true })
 hl("StatusLine", { fg = c.fg, bg = c.bg_alt })
 hl("StatusLineNC", { fg = c.dim, bg = c.bg_alt })
 hl("TabLine", { fg = c.dim, bg = c.bg_alt })
-hl("TabLineFill", { bg = c.bg })
-hl("TabLineSel", { fg = c.amber, bg = c.bg, bold = true })
-hl("WinBar", { fg = c.fg_dim, bg = c.bg })
-hl("WinBarNC", { fg = c.dim, bg = c.bg })
+hl("TabLineFill", { bg = "NONE" })
+hl("TabLineSel", { fg = c.amber, bg = "NONE", bold = true })
+hl("WinBar", { fg = c.fg_dim, bg = "NONE" })
+hl("WinBarNC", { fg = c.dim, bg = "NONE" })
 
 hl("Pmenu", { fg = c.fg, bg = c.bg_alt })
 hl("PmenuSel", { fg = c.bg, bg = c.amber, bold = true })
@@ -92,7 +95,7 @@ hl("WarningMsg", { fg = c.orange })
 hl("MoreMsg", { fg = c.amber })
 hl("ModeMsg", { fg = c.fg, bold = true })
 hl("Question", { fg = c.amber })
-hl("MsgArea", { fg = c.fg })
+hl("MsgArea", { fg = "NONE" })
 
 -- ── cú pháp cơ bản ──────────────────────────────────────────────────────────
 hl("Comment", { fg = c.dim, italic = true })
@@ -104,7 +107,7 @@ hl("Number", { fg = c.orange })
 hl("Float", { fg = c.orange })
 hl("Boolean", { fg = c.orange, bold = true })
 
-hl("Identifier", { fg = c.fg })
+hl("Identifier", { fg = "NONE" })
 hl("Function", { fg = c.amber })
 
 hl("Statement", { fg = c.mauve_l })
@@ -139,7 +142,7 @@ hl("Error", { fg = c.rust, bold = true })
 hl("Todo", { fg = c.bg, bg = c.amber, bold = true })
 
 -- ── treesitter ──────────────────────────────────────────────────────────────
-hl("@variable", { fg = c.fg })
+hl("@variable", { fg = "NONE" })
 hl("@variable.builtin", { fg = c.mauve, italic = true })
 hl("@variable.parameter", { fg = c.fg_dim, italic = true })
 hl("@variable.member", { fg = c.sand })
@@ -262,8 +265,8 @@ hl("gitcommitSummary", { fg = c.fg })
 hl("gitcommitComment", { fg = c.dim, italic = true })
 
 -- ── telescope ───────────────────────────────────────────────────────────────
-hl("TelescopeNormal", { fg = c.fg, bg = c.bg })
-hl("TelescopeBorder", { fg = c.sel, bg = c.bg })
+hl("TelescopeNormal", { fg = c.fg, bg = "NONE" })
+hl("TelescopeBorder", { fg = c.sel, bg = "NONE" })
 hl("TelescopeTitle", { fg = c.bg, bg = c.amber, bold = true })
 hl("TelescopePromptNormal", { fg = c.fg, bg = c.bg_alt })
 hl("TelescopePromptBorder", { fg = c.bg_alt, bg = c.bg_alt })
@@ -274,11 +277,11 @@ hl("TelescopeSelectionCaret", { fg = c.amber, bg = c.bg_alt })
 hl("TelescopeMatching", { fg = c.amber, bold = true })
 
 -- ── fzf-lua ─────────────────────────────────────────────────────────────────
-hl("FzfLuaNormal", { fg = c.fg, bg = c.bg })
-hl("FzfLuaBorder", { fg = c.sel, bg = c.bg })
+hl("FzfLuaNormal", { fg = c.fg, bg = "NONE" })
+hl("FzfLuaBorder", { fg = c.sel, bg = "NONE" })
 hl("FzfLuaTitle", { fg = c.bg, bg = c.amber, bold = true })
-hl("FzfLuaPreviewNormal", { fg = c.fg, bg = c.bg })
-hl("FzfLuaPreviewBorder", { fg = c.sel, bg = c.bg })
+hl("FzfLuaPreviewNormal", { fg = c.fg, bg = "NONE" })
+hl("FzfLuaPreviewBorder", { fg = c.sel, bg = "NONE" })
 hl("FzfLuaPreviewTitle", { fg = c.bg, bg = c.amber, bold = true })
 hl("FzfLuaCursorLine", { bg = c.bg_alt, bold = true })
 
